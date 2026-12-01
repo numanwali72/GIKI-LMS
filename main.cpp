@@ -1,16 +1,15 @@
 #include <iostream>
 using namespace std;
 int main(){
-  int choice;
-  cout<<"====== GIKI LMS ======"<<endl;
+   int choice;
+ do{
+  cout<<endl<<"====== GIKI LMS ======"<<endl;
   cout<<"1. Admin"<<endl;
   cout<<"2. Teacher"<<endl;
   cout<<"3. Student"<<endl;
   cout<<"0. Exit"<<endl;
-
-  cout<<"Enter your Choice: ";
+  cout<<endl<<"Enter your Choice:";
   cin>>choice;
-
   switch (choice){
     case 1:{
       cout<<"Admin Selected";
@@ -32,5 +31,7 @@ int main(){
     default:
     cout<<"Invalid Choice";
   }
+  cout<<endl;
+} while (choice !=0);
   return 0;
 }
