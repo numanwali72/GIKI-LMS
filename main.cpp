@@ -1,5 +1,8 @@
 #include <iostream>
 using namespace std;
+void adminMenu(){
+  cout<<endl<<"----- Admin Menu -----"<<endl;
+}
 int main(){
    int choice;
  do{
@@ -12,7 +15,7 @@ int main(){
   cin>>choice;
   switch (choice){
     case 1:{
-      cout<<"Admin Selected";
+      adminMenu();
     }
     break;
     case 2:{
