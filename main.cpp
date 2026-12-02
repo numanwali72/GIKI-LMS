@@ -2,6 +2,21 @@
 using namespace std;
 void adminMenu(){
   cout<<endl<<"----- Admin Menu -----"<<endl;
+  cout<<"1. Register Student "<<endl;
+  cout<<"2. Add Course"<<endl;
+  cout<<"0. Back"<<endl;
+}
+void teacherMenu(){
+  cout<<endl<<"----- Teacher Menu -----"<<endl;
+  cout<<"1. Enter Marks "<<endl;
+  cout<<"2. View Students"<<endl;
+  cout<<"0. Back"<<endl;
+}
+void studentMenu(){
+  cout<<endl<<"----- Student Menu -----"<<endl;
+  cout<<"1. View Grades "<<endl;
+  cout<<"2. View GPA"<<endl;
+  cout<<"0. Back"<<endl;
 }
 int main(){
    int choice;
@@ -19,12 +34,12 @@ int main(){
     }
     break;
     case 2:{
-      cout<<"Teacher Selected";
+      teacherMenu();
     }
     break;
     
     case 3:{
-      cout<<"Student Selected";
+      studentMenu();
     }
     break;
     case 0:{
