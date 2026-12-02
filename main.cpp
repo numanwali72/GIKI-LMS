@@ -1,10 +1,25 @@
 #include <iostream>
 using namespace std;
 void adminMenu(){
+  int ch;
+  do {
   cout<<endl<<"----- Admin Menu -----"<<endl;
   cout<<"1. Register Student "<<endl;
   cout<<"2. Add Course"<<endl;
   cout<<"0. Back"<<endl;
+  cout<<"Enter your choice: ";
+  cin>>ch;
+  switch (ch){
+  case 1: cout<<"Register Student selected";
+  break;
+  case 2: cout<<"Add Course selected";
+  break;
+  case 0: cout<<"Going back";
+  break;
+  default: cout<<"Invalid choice";
+  }
+
+ }while (ch !=0);
 }
 void teacherMenu(){
   cout<<endl<<"----- Teacher Menu -----"<<endl;
