@@ -1,5 +1,33 @@
 #include <iostream>
+#include <string>
 using namespace std;
+
+int studentcount = 0;
+int regNo[100];
+string name[100];
+string dept[100];
+float gpa[100];
+
+
+void registerStudent(){
+  int r;
+  string n;
+  string d;
+  cout<<"Enter Reg No of Student: ";
+  cin>>r;
+  cout<<"Enter the Student Name: ";
+  cin>>n;
+  cout<<"Enter Department:";
+  cin>>d;
+  regNo[studentcount] = r;
+  name[studentcount] = n;
+  dept[studentcount] = d;
+  gpa[studentcount] = 0;
+  studentcount++;
+  cout<<endl<<"Student registered successfully!"<<endl;
+
+}
+
 void adminMenu(){
   int ch;
   do {
@@ -10,7 +38,7 @@ void adminMenu(){
   cout<<"Enter your choice: ";
   cin>>ch;
   switch (ch){
-  case 1: cout<<endl<<"Register Student selected"<<endl;
+  case 1: registerStudent();
   break;
   case 2: cout<<endl<<"Add Course selected"<<endl;
   break;
@@ -64,6 +92,10 @@ void studentMenu(){
   }
 } while (ch !=0);
 }
+
+
+
+
 int main(){
    int choice;
  do{
