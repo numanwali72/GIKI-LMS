@@ -29,6 +29,17 @@ void registerStudent(){
 
 }
 
+void viewStudents(){
+if(studentcount == 0){
+  cout<<"No Students"<<endl;
+}
+else {
+  for (int i=0; i<studentcount; i++){
+    cout<<regNo[i]<<" | "<<name[i]<<" | "<<dept[i]<<" | "<<gpa[i]<<" | "<<endl;
+  }
+}
+}
+
 void adminMenu(){
   int ch;
   do {
@@ -61,7 +72,7 @@ void teacherMenu(){
   switch(ch){
   case 1: cout<<endl<<"Enter Marks"<<endl;
   break;
-  case 2: cout<<endl<<"View Students"<<endl;
+  case 2: viewStudents();
   break;
   case 0: cout<<endl<<"Back"<<endl;
   break;
