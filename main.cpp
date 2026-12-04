@@ -10,28 +10,56 @@ void adminMenu(){
   cout<<"Enter your choice: ";
   cin>>ch;
   switch (ch){
-  case 1: cout<<"Register Student selected";
+  case 1: cout<<endl<<"Register Student selected"<<endl;
   break;
-  case 2: cout<<"Add Course selected";
+  case 2: cout<<endl<<"Add Course selected"<<endl;
   break;
-  case 0: cout<<"Going back";
+  case 0: cout<<endl<<"Going back";
   break;
   default: cout<<"Invalid choice";
   }
-
  }while (ch !=0);
 }
 void teacherMenu(){
+  int ch;
+  do{
   cout<<endl<<"----- Teacher Menu -----"<<endl;
   cout<<"1. Enter Marks "<<endl;
   cout<<"2. View Students"<<endl;
   cout<<"0. Back"<<endl;
+  cout<<"Enter your choice: ";
+  cin>>ch;
+  switch(ch){
+  case 1: cout<<"Enter Marks";
+  break;
+  case 2: cout<<"View Students";
+  break;
+  case 0: cout<<"Back";
+  break;
+  default: cout<<"Invalid choice";
+  }
+  } while(ch!=0);
 }
+
 void studentMenu(){
+  int ch;
+  do{
   cout<<endl<<"----- Student Menu -----"<<endl;
   cout<<"1. View Grades "<<endl;
   cout<<"2. View GPA"<<endl;
   cout<<"0. Back"<<endl;
+  cout<<"Enter your choice: ";
+  cin>>ch;
+  switch(ch){
+  case 1: cout<<"view Grades";
+  break;
+  case 2: cout<<"View GPA";
+  break;
+  case 0: cout<<"Back";
+  break;
+  default: cout<<"Invalid choice";
+  }
+} while (ch !=0);
 }
 int main(){
    int choice;
