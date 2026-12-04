@@ -15,10 +15,11 @@ void registerStudent(){
   string d;
   cout<<"Enter Reg No of Student: ";
   cin>>r;
+  cin.ignore();
   cout<<"Enter the Student Name: ";
-  cin>>n;
+  getline(cin,n);
   cout<<"Enter Department:";
-  cin>>d;
+  getline(cin,d);
   regNo[studentcount] = r;
   name[studentcount] = n;
   dept[studentcount] = d;
@@ -92,8 +93,6 @@ void studentMenu(){
   }
 } while (ch !=0);
 }
-
-
 
 
 int main(){
