@@ -8,6 +8,10 @@ string name[100];
 string dept[100];
 float gpa[100];
 
+string courseCode[10];
+string courseName[10];
+int creditHours[10];
+int coursecount = 0;
 
 void registerStudent(){
   int r;
@@ -40,6 +44,25 @@ else {
 }
 }
 
+void addCourse(){
+  string course;
+  string cname;
+  int chours;
+  cout<<"Enter Course code: ";
+  cin>>course;
+  cin.ignore();
+  cout<<"Enter the Course Name: ";
+  getline(cin,cname);
+  cout<<"Enter Credit Hourse:";
+  cin>>chours;
+  courseCode[coursecount] = course;
+  courseName[coursecount] = cname;
+  creditHours[coursecount] = chours;
+  coursecount++;
+  cout<<endl<<"Course added successfully!"<<endl;
+
+}
+
 void adminMenu(){
   int ch;
   do {
@@ -52,7 +75,7 @@ void adminMenu(){
   switch (ch){
   case 1: registerStudent();
   break;
-  case 2: cout<<endl<<"Add Course selected"<<endl;
+  case 2: addCourse();
   break;
   case 0: cout<<endl<<"Going back"<<endl;
   break;
