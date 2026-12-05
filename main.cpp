@@ -39,9 +39,18 @@ if(studentcount == 0){
 }
 else {
   for (int i=0; i<studentcount; i++){
-    cout<<regNo[i]<<" | "<<name[i]<<" | "<<dept[i]<<" | "<<gpa[i]<<" | "<<endl;
+    cout<<regNo[i]<<" | "<<name[i]<<" | "<<dept[i]<<" | "<<gpa[i]<<endl;
   }
 }
+}
+
+int findStudent(int r){
+  for(int i=0; i<studentcount; i++){
+    if (regNo[i]==r){
+      return i;
+    }
+  }
+  return -1;
 }
 
 void addCourse(){
@@ -69,7 +78,7 @@ void viewCourses(){
 }
 else {
   for (int i=0; i<coursecount; i++){
-    cout<<i+1<<". "<<courseCode[i]<<" | "<<courseName[i]<<" | "<<creditHours[i]<<" | "<<endl;
+    cout<<i+1<<". "<<courseCode[i]<<" | "<<courseName[i]<<" | "<<creditHours[i]<<endl;
   }
 }
 }
@@ -105,7 +114,8 @@ void teacherMenu(){
   cout<<"Enter your choice: ";
   cin>>ch;
   switch(ch){
-  case 1: cout<<endl<<"Enter Marks"<<endl;
+  case 1: cout<<findStudent(2026632)<<endl;
+  // cout<<endl<<"Enter Marks"<<endl;
   break;
   case 2: viewStudents();
   break;
