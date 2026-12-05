@@ -63,6 +63,17 @@ void addCourse(){
 
 }
 
+void viewCourses(){
+  if(coursecount == 0){
+  cout<<"No Course Added yet"<<endl;
+}
+else {
+  for (int i=0; i<coursecount; i++){
+    cout<<i+1<<". "<<courseCode[i]<<" | "<<courseName[i]<<" | "<<creditHours[i]<<" | "<<endl;
+  }
+}
+}
+
 void adminMenu(){
   int ch;
   do {
@@ -89,6 +100,7 @@ void teacherMenu(){
   cout<<endl<<"----- Teacher Menu -----"<<endl;
   cout<<"1. Enter Marks "<<endl;
   cout<<"2. View Students"<<endl;
+  cout<<"3. View Course"<<endl;
   cout<<"0. Back"<<endl;
   cout<<"Enter your choice: ";
   cin>>ch;
@@ -96,6 +108,8 @@ void teacherMenu(){
   case 1: cout<<endl<<"Enter Marks"<<endl;
   break;
   case 2: viewStudents();
+  break;
+  case 3: viewCourses();
   break;
   case 0: cout<<endl<<"Back"<<endl;
   break;
