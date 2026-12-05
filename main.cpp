@@ -8,10 +8,12 @@ string name[100];
 string dept[100];
 float gpa[100];
 
-string courseCode[10];
-string courseName[10];
-int creditHours[10];
+string courseCode[6];
+string courseName[6];
+int creditHours[6];
 int coursecount = 0;
+
+int marks[100][6];
 
 void registerStudent(){
   int r;
@@ -52,7 +54,6 @@ int findStudent(int r){
   }
   return -1;
 }
-
 void addCourse(){
   string course;
   string cname;
@@ -82,6 +83,28 @@ else {
   }
 }
 }
+
+void enterMarks(){
+  int r;
+  cout<<"Enter Reg No: ";
+  cin>>r;
+  int s = findStudent(r);
+  if(s==-1){
+    cout<<"Student not found"<<endl;
+    return;
+  }
+    viewCourses();
+    int c;
+    cout<<"Choose Course number: ";
+    cin>>c;
+    c = c-1;
+    int m;
+    cout<<"Enter marks (0-100): ";
+    cin>>m;
+    marks[s][c] = m;
+    cout<<"Marks saved!"<<endl;  
+}
+
 
 void adminMenu(){
   int ch;
@@ -114,8 +137,7 @@ void teacherMenu(){
   cout<<"Enter your choice: ";
   cin>>ch;
   switch(ch){
-  case 1: cout<<findStudent(2026632)<<endl;
-  // cout<<endl<<"Enter Marks"<<endl;
+  case 1: enterMarks();
   break;
   case 2: viewStudents();
   break;
