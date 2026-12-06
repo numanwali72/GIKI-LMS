@@ -118,6 +118,22 @@ void enterMarks(){
     cout<<"Marks saved!"<<endl;  
 }
 
+void viewMarks(){
+  int r;
+  cout<<"Enter Reg No: ";
+  cin>>r;
+  int s = findStudent(r);
+  if (s == -1){
+    cout<<"Student not found";
+    return;
+  }
+  cout<<"Marks of "<<name[s]<<":"<<endl;
+  for(int c=0; c<coursecount; c++){
+    cout<<courseCode[c]<<" : "<<marks[s][c];
+
+  }
+  cout<<endl;
+}
 
 void adminMenu(){
   int ch;
@@ -174,7 +190,7 @@ void studentMenu(){
   cout<<"Enter your choice: ";
   cin>>ch;
   switch(ch){
-  case 1: cout<<endl<<"View Marks"<<endl;
+  case 1: viewMarks();
   break;
   case 2: cout<<endl<<"View Grades"<<endl;
   break;
