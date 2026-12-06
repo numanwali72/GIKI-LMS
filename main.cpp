@@ -58,6 +58,11 @@ void addCourse(){
   string course;
   string cname;
   int chours;
+  if(coursecount == 6){
+    cout<<"Maximum 6 courses reached"<<endl;
+    return;
+
+  }
   cout<<"Enter Course code: ";
   cin>>course;
   cin.ignore();
@@ -98,9 +103,17 @@ void enterMarks(){
     cout<<"Choose Course number: ";
     cin>>c;
     c = c-1;
+    if(c<0 || c>= coursecount ){
+      cout<<"Invalid course"<<endl;
+      return;
+    }
     int m;
     cout<<"Enter marks (0-100): ";
     cin>>m;
+    if(m<0 || m>100){
+      cout<<"Marks must be 0-100";
+      return;
+    }
     marks[s][c] = m;
     cout<<"Marks saved!"<<endl;  
 }
