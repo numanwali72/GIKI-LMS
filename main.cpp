@@ -129,11 +129,42 @@ void viewMarks(){
   }
   cout<<"Marks of "<<name[s]<<":"<<endl;
   for(int c=0; c<coursecount; c++){
-    cout<<courseCode[c]<<" : "<<marks[s][c];
+    cout<<courseCode[c]<<" : "<<marks[s][c]<<endl;
 
   }
   cout<<endl;
 }
+string getGrade(int m){
+  if (m >= 85) return "A";
+  else if (m >= 80) return "A-";
+  else if (m >= 75) return "B+";
+  else if (m >= 70) return "B";
+  else if (m >= 65) return "B-";
+  else if (m >= 61) return "C+";
+  else if (m >= 58) return "C";
+  else if (m >= 55) return "C-";
+  else if (m >= 53) return "D+";
+  else if (m >= 50) return "D";
+  else return "F";
+}
+
+void viewGrade(){
+  int r;
+  cout<<"Enter Reg No: ";
+  cin>>r;
+  int s = findStudent(r);
+  if (s == -1){
+    cout<<"Student not found";
+    return;
+  }
+  cout<<"Grades of "<<name[s]<<":"<<endl;
+  for(int c=0; c<coursecount; c++){
+    cout<<courseCode[c]<<" : "<<marks[s][c]<<" : "<<getGrade(marks[s][c])<<endl;
+
+  }
+  cout<<endl;
+}
+
 
 void adminMenu(){
   int ch;
@@ -192,7 +223,7 @@ void studentMenu(){
   switch(ch){
   case 1: viewMarks();
   break;
-  case 2: cout<<endl<<"View Grades"<<endl;
+  case 2: viewGrade();
   break;
   case 3: cout<<endl<<"View GPA"<<endl;
   break;
