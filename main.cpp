@@ -25,6 +25,22 @@ void saveStudents(){
   }
   f.close();
 }
+
+void loadStudents(){
+  ifstream f("students.txt");
+  if(!f){
+    return;
+  }
+  f>>studentcount;
+  f.ignore();
+  for (int i =0; i<studentcount; i++){
+    f>>regNo[i];
+    f.ignore();
+    getline(f,name[i]);
+    getline(f,dept[i]);
+  }
+  f.close();
+}
 void registerStudent(){
   int r;
   string n;
@@ -246,7 +262,8 @@ void studentMenu(){
 
 
 int main(){
-   int choice;
+  loadStudents();
+  int choice;
  do{
   cout<<endl<<"====== GIKI LMS ======"<<endl;
   cout<<"1. Admin"<<endl;
