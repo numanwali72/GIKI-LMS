@@ -44,6 +44,7 @@ void loadStudents(){
 
 void saveCourses(){
   ofstream f("courses.txt",ios::out);
+  f<<"Total Courses"<<endl;
   f<<coursecount<<endl;
   for(int i=0; i<coursecount; i++){
     f<<courseCode[i]<<endl<<courseName[i]<<endl<<creditHours[i]<<endl;
@@ -56,6 +57,8 @@ void loadCourses(){
   if (!f){
     return;
   }
+  string label;
+  getline(f,label);
   f>>coursecount;
   for (int i=0; i<coursecount; i++){
     f>>courseCode[i];
@@ -124,11 +127,13 @@ void addCourse(){
   courseName[coursecount] = cname;
   creditHours[coursecount] = chours;
   coursecount++;
+  saveCourses();
   cout<<endl<<"Course added successfully!"<<endl;
 
 }
 
 void viewCourses(){
+   cout<<"\n------ Courses ------\n";
   if(coursecount == 0){
   cout<<"No Course Added yet"<<endl;
 }
