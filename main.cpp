@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include <fstream>
 using namespace std;
 
 int studentcount = 0;
@@ -15,6 +16,15 @@ int coursecount = 0;
 
 int marks[100][6];
 
+
+void saveStudents(){
+  ofstream f("students.txt",ios::out);
+  f<<studentcount<<endl;
+  for (int i=0; i<studentcount; i++){
+    f<<regNo[i]<<endl<<name[i]<<endl<<dept[i]<<endl;
+  }
+  f.close();
+}
 void registerStudent(){
   int r;
   string n;
@@ -31,8 +41,8 @@ void registerStudent(){
   dept[studentcount] = d;
   gpa[studentcount] = 0;
   studentcount++;
+  saveStudents();
   cout<<endl<<"Student registered successfully!"<<endl;
-
 }
 
 void viewStudents(){
