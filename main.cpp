@@ -41,6 +41,30 @@ void loadStudents(){
   }
   f.close();
 }
+
+void saveCourses(){
+  ofstream f("courses.txt",ios::out);
+  f<<coursecount<<endl;
+  for(int i=0; i<coursecount; i++){
+    f<<courseCode[i]<<endl<<courseName[i]<<endl<<creditHours[i]<<endl;
+  }
+  f.close();
+}
+
+void loadCourses(){
+  ifstream f("courses.txt");
+  if (!f){
+    return;
+  }
+  f>>coursecount;
+  for (int i=0; i<coursecount; i++){
+    f>>courseCode[i];
+    f.ignore();
+    getline(f,courseName[i]);
+    f>>creditHours[i];
+  }
+  f.close();
+}
 void registerStudent(){
   int r;
   string n;
@@ -263,6 +287,7 @@ void studentMenu(){
 
 int main(){
   loadStudents();
+  loadCourses();
   int choice;
  do{
   cout<<endl<<"====== GIKI LMS ======"<<endl;
