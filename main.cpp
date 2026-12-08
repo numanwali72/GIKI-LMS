@@ -1,6 +1,7 @@
 #include <iostream>
 #include <string>
 #include <fstream>
+#include <iomanip>
 using namespace std;
 
 int studentcount = 0;
@@ -68,12 +69,28 @@ void loadCourses(){
   }
   f.close();
 }
+int findStudent(int r){
+  for(int i=0; i<studentcount; i++){
+    if (regNo[i]==r){
+      return i;
+    }
+  }
+  return -1;
+}
 void registerStudent(){
   int r;
   string n;
   string d;
   cout<<"Enter Reg No of Student: ";
   cin>>r;
+  if(findStudent(r)!=-1){
+    cout<<"Student already registered."<<endl;
+    return;
+  }
+  if(r<=0){
+    cout<<"Invalid reg number. "<<endl;
+    return;
+  }
   cin.ignore();
   cout<<"Enter the Student Name: ";
   getline(cin,n);
@@ -89,24 +106,19 @@ void registerStudent(){
 }
 
 void viewStudents(){
+  cout<<endl;
 if(studentcount == 0){
   cout<<"No Students"<<endl;
 }
 else {
+  
   for (int i=0; i<studentcount; i++){
     cout<<regNo[i]<<" | "<<name[i]<<" | "<<dept[i]<<" | "<<gpa[i]<<endl;
   }
 }
 }
 
-int findStudent(int r){
-  for(int i=0; i<studentcount; i++){
-    if (regNo[i]==r){
-      return i;
-    }
-  }
-  return -1;
-}
+
 void addCourse(){
   string course;
   string cname;
