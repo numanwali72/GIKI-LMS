@@ -136,9 +136,9 @@ if(studentcount == 0){
   cout<<"No Students"<<endl;
 }
 else {
-  cout<<left<<setw(10)<<"Reg No."<<left<<setw(13)<<"Name"<<left<<setw(19)<<"Department"<<"GPA"<<endl;
+  cout<<left<<setw(10)<<"Reg No."<<left<<setw(18)<<"Name"<<left<<setw(20)<<"Department"<<"GPA"<<endl;
   for (int i=0; i<studentcount; i++){
-    cout<<left<<setw(10)<<regNo[i]<<left<<setw(25)<<name[i]<<left<<setw(19)<<dept[i]<<gpa[i]<<endl;
+    cout<<left<<setw(10)<<regNo[i]<<left<<setw(18)<<name[i]<<left<<setw(20)<<dept[i]<<gpa[i]<<endl;
   }
 }
 }
@@ -290,6 +290,17 @@ void viewGrade(){
   cout<<endl;
 }
 
+void viewGPA(){
+  int r;
+  cout<<"Enter Reg No: ";
+  cin>>r;
+  int s = findStudent(r);
+  if(s==-1){
+     cout<<"Student not found.";
+     return;
+  }
+  cout<<"GPA of "<<name[s]<<": "<<gpa[s]<<endl;
+}
 
 void adminMenu(){
   int ch;
@@ -350,7 +361,7 @@ void studentMenu(){
   break;
   case 2: viewGrade();
   break;
-  case 3: cout<<endl<<"View GPA"<<endl;
+  case 3: viewGPA();
   break;
   case 0: cout<<endl<<"Back"<<endl;
   break;
@@ -365,7 +376,7 @@ int main(){
   loadCourses();
   loadMarks();
 
-  for(int i = 0; i<=studentcount; i++){
+  for(int i = 0; i<studentcount; i++){
     gpa[i] = calculateGPA(i);
   }
  
