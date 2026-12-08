@@ -111,7 +111,7 @@ if(studentcount == 0){
   cout<<"No Students"<<endl;
 }
 else {
-  
+  cout<<left<<setw(10)<<"Reg No."<<left<<setw(13)<<"Name"<<left<<setw(19)<<"Department"<<"GPA"<<endl;
   for (int i=0; i<studentcount; i++){
     cout<<regNo[i]<<" | "<<name[i]<<" | "<<dept[i]<<" | "<<gpa[i]<<endl;
   }
