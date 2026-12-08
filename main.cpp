@@ -1,7 +1,7 @@
 #include <iostream>
 #include <string>
 #include <fstream>
-#include <iomanip>
+#include <iomanip> //  set the width or for setw
 using namespace std;
 
 int studentcount = 0;
@@ -138,7 +138,7 @@ if(studentcount == 0){
 else {
   cout<<left<<setw(10)<<"Reg No."<<left<<setw(13)<<"Name"<<left<<setw(19)<<"Department"<<"GPA"<<endl;
   for (int i=0; i<studentcount; i++){
-    cout<<regNo[i]<<" | "<<name[i]<<" | "<<dept[i]<<" | "<<gpa[i]<<endl;
+    cout<<left<<setw(10)<<regNo[i]<<left<<setw(25)<<name[i]<<left<<setw(19)<<dept[i]<<gpa[i]<<endl;
   }
 }
 }
@@ -181,6 +181,34 @@ else {
 }
 }
 
+float getGradePoint(int m){
+  if (m >= 85) return 4.00;
+  else if (m >= 80) return 3.67;
+  else if (m >= 75) return 3.33;
+  else if (m >= 70) return 3.00;
+  else if (m >= 65) return 2.67;
+  else if (m >= 61) return 2.33;
+  else if (m >= 58) return 2.00;
+  else if (m >= 55) return 1.67;
+  else if (m >= 53) return 1.33;
+  else if (m >= 50) return 1.00;
+  else return 0;
+}
+
+float calculateGPA(int s){
+float totalPoints = 0;
+int totalCredits = 0;
+for (int c=0; c<coursecount; c++){
+  totalPoints = totalPoints+ getGradePoint(marks[s][c])*creditHours[c];
+  totalCredits = totalCredits+creditHours[c];
+}
+if(totalCredits == 0){
+  return 0;
+}
+else 
+return totalPoints/totalCredits;
+}
+
 void enterMarks(){
   int r;
   cout<<"Enter Reg No: ";
@@ -208,6 +236,7 @@ void enterMarks(){
     }
     marks[s][c] = m;
     saveMarks();
+    gpa[s] = calculateGPA(s);
     cout<<"Marks saved!"<<endl;  
 }
 
@@ -242,6 +271,8 @@ string getGrade(int m){
   else return "F";
 }
 
+
+
 void viewGrade(){
   int r;
   cout<<"Enter Reg No: ";
@@ -251,7 +282,7 @@ void viewGrade(){
     cout<<"Student not found";
     return;
   }
-  cout<<"Grades of "<<name[s]<<":"<<endl;
+  cout<<endl<<"Grades of "<<name[s]<<":"<<endl;
   for(int c=0; c<coursecount; c++){
     cout<<courseCode[c]<<" : "<<marks[s][c]<<" : "<<getGrade(marks[s][c])<<endl;
 
@@ -333,6 +364,13 @@ int main(){
   loadStudents();
   loadCourses();
   loadMarks();
+
+  for(int i = 0; i<=studentcount; i++){
+    gpa[i] = calculateGPA(i);
+  }
+ 
+ 
+
   int choice;
  do{
   cout<<endl<<"====== GIKI LMS ======"<<endl;
