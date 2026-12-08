@@ -52,7 +52,6 @@ void saveCourses(){
   }
   f.close();
 }
-
 void loadCourses(){
   ifstream f("courses.txt");
   if (!f){
@@ -69,6 +68,32 @@ void loadCourses(){
   }
   f.close();
 }
+
+void saveMarks(){
+  ofstream f("marks.txt");
+  for (int i=0; i<studentcount; i++){
+    for (int j=0; j<coursecount; j++){
+      f<<marks[i][j]<<" ";
+
+    }
+    f<<endl;
+}
+  f.close();
+}
+
+void loadMarks(){
+  ifstream f("marks.txt");
+  if(!f){
+    return;
+  } 
+  for(int i=0; i<studentcount; i++){
+    for(int j=0; j<coursecount; j++){
+      f>>marks[i][j];
+    }
+  }
+  f.close();
+}
+
 int findStudent(int r){
   for(int i=0; i<studentcount; i++){
     if (regNo[i]==r){
@@ -182,6 +207,7 @@ void enterMarks(){
       return;
     }
     marks[s][c] = m;
+    saveMarks();
     cout<<"Marks saved!"<<endl;  
 }
 
@@ -194,13 +220,14 @@ void viewMarks(){
     cout<<"Student not found";
     return;
   }
-  cout<<"Marks of "<<name[s]<<":"<<endl;
+  cout<<endl<<"Marks of "<<name[s]<<":"<<endl;
   for(int c=0; c<coursecount; c++){
     cout<<courseCode[c]<<" : "<<marks[s][c]<<endl;
-
   }
   cout<<endl;
 }
+
+
 string getGrade(int m){
   if (m >= 85) return "A";
   else if (m >= 80) return "A-";
@@ -305,6 +332,7 @@ void studentMenu(){
 int main(){
   loadStudents();
   loadCourses();
+  loadMarks();
   int choice;
  do{
   cout<<endl<<"====== GIKI LMS ======"<<endl;
