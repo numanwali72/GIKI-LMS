@@ -246,6 +246,19 @@ void enterMarks(){
     cout<<"Marks saved!"<<endl;  
 }
 
+void getHighLow(int s, int &high, int &low){
+  high = marks[s][0];
+  low = marks[s][0];
+  for(int c=1; c<coursecount; c++){
+    if (marks[s][c]>high){
+      high = marks[s][c];
+    }
+    if(marks[s][c]<low){
+      low=marks[s][c];
+    }
+  }
+}
+
 void viewMarks(){
   int r;
   cout<<"Enter Reg No: ";
@@ -259,6 +272,11 @@ void viewMarks(){
   for(int c=0; c<coursecount; c++){
     cout<<courseCode[c]<<" : "<<marks[s][c]<<endl;
   }
+  int h,l;
+  getHighLow(s,h,l);
+  cout<<endl;
+  cout<<"Highest: " <<h<<endl;
+  cout<<"Lowest: "<<l;
   cout<<endl;
 }
 
