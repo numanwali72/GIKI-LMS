@@ -94,13 +94,19 @@ void loadMarks(){
   f.close();
 }
 
-int findStudent(int r){
-  for(int i=0; i<studentcount; i++){
-    if (regNo[i]==r){
-      return i;
-    }
+int findStudentRec(int r, int i){ //it checks one student and if its not a match it call it self
+  if(i==studentcount){
+    return -1;
   }
-  return -1;
+  if (regNo[i]==r){
+    return i;
+  }
+  return findStudentRec(r,i+1);
+}
+
+int findStudent(int r){
+  return findStudentRec(r,0); // 0 means start checking form the first Student
+
 }
 void registerStudent(){
   int r;
