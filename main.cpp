@@ -259,6 +259,19 @@ void getHighLow(int s, int &high, int &low){
   }
 }
 
+float averageMarks(int *row, int n){
+  int sum = 0;
+  for (int i=0; i<n; i++){
+    sum = sum + *(row+i);
+  }
+  if(n==0){
+    return 0;
+  }
+  else {
+    return (float)sum/n;
+  }
+}
+
 void viewMarks(){
   int r;
   cout<<"Enter Reg No: ";
@@ -276,7 +289,8 @@ void viewMarks(){
   getHighLow(s,h,l);
   cout<<endl;
   cout<<"Highest: " <<h<<endl;
-  cout<<"Lowest: "<<l;
+  cout<<"Lowest: "<<l<<endl;
+  cout<<"Average: "<<averageMarks(marks[s], coursecount);
   cout<<endl;
 }
 
