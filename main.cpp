@@ -496,6 +496,12 @@ int main(){
   cout<<"0. Exit"<<endl;
   cout<<endl<<"Enter your Choice:";
   cin>>choice;
+  
+  if(cin.fail()){
+    cin.clear();
+    cin.ignore(100,'\n');
+    choice = -1;
+  }
   switch (choice){
     case 1:{
       adminMenu();
