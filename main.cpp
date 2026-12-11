@@ -17,6 +17,8 @@ int coursecount = 0;
 
 int marks[100][6];
 
+int enrolled[100][6];
+
 
 void saveStudents(){
   ofstream f("students.txt",ios::out);
@@ -74,7 +76,6 @@ void saveMarks(){
   for (int i=0; i<studentcount; i++){
     for (int j=0; j<coursecount; j++){
       f<<marks[i][j]<<" ";
-
     }
     f<<endl;
 }
@@ -89,6 +90,30 @@ void loadMarks(){
   for(int i=0; i<studentcount; i++){
     for(int j=0; j<coursecount; j++){
       f>>marks[i][j];
+    }
+  }
+  f.close();
+}
+
+void saveEnrollment(){
+  ofstream f ("enrolled.txt");
+  for(int i=0; i<studentcount; i++){
+    for(int j=0; j<coursecount; j++){
+      f<<enrolled[i][j]<<" ";
+    }
+    f<<endl;
+  }
+  f.close();
+}
+
+void loadEnrollment(){
+  ifstream f ("enrolled.txt");
+  if(!f){
+    return;
+  }
+  for(int i=0; i<studentcount; i++){
+    for(int j=0; j<coursecount; j++){
+      f>>enrolled[i][j];
     }
   }
   f.close();
@@ -144,7 +169,7 @@ if(studentcount == 0){
 else {
   cout<<left<<setw(10)<<"Reg No."<<left<<setw(18)<<"Name"<<left<<setw(20)<<"Department"<<"GPA"<<endl;
   for (int i=0; i<studentcount; i++){
-    cout<<left<<setw(10)<<regNo[i]<<left<<setw(18)<<name[i]<<left<<setw(20)<<dept[i]<<gpa[i]<<endl;
+    cout<<left<<setw(10)<<regNo[i]<<left<<setw(18)<<name[i]<<left<<setw(20)<<dept[i]<<fixed<<setprecision(2)<<gpa[i]<<endl;
   }
 }
 }
@@ -233,6 +258,10 @@ void enterMarks(){
       cout<<"Invalid course"<<endl;
       return;
     }
+     if(enrolled[s][c]==0){
+      cout<<"Student is not enrolled in this course"<<endl;
+      return;
+    }
     int m;
     cout<<"Enter marks (0-100): ";
     cin>>m;
@@ -240,6 +269,7 @@ void enterMarks(){
       cout<<"Marks must be 0-100";
       return;
     }
+   
     marks[s][c] = m;
     saveMarks();
     gpa[s] = calculateGPA(s);
@@ -290,7 +320,7 @@ void viewMarks(){
   cout<<endl;
   cout<<"Highest: " <<h<<endl;
   cout<<"Lowest: "<<l<<endl;
-  cout<<"Average: "<<averageMarks(marks[s], coursecount);
+  cout<<"Average: "<<fixed<<setprecision(2)<<averageMarks(marks[s], coursecount);
   cout<<endl;
 }
 
@@ -337,8 +367,41 @@ void viewGPA(){
      cout<<"Student not found.";
      return;
   }
-  cout<<"GPA of "<<name[s]<<": "<<gpa[s]<<endl;
+  cout<<"GPA of "<<name[s]<<": "<<fixed<<setprecision(2)<<gpa[s]<<endl;
 }
+
+
+void enrollStudent(){
+  int r;
+  cout<<"Enter Reg No: ";
+  cin>>r;
+  int s = findStudent(r);
+  if(s==-1){
+    cout<<"Student not found"<<endl;
+    return;
+  }
+    viewCourses();
+    int c;
+    cout<<"Choose Course number: ";
+    cin>>c;
+    c = c-1;
+    if(c<0 || c>= coursecount ){
+      cout<<"Invalid course"<<endl;
+      return;
+    }
+
+    if(enrolled[s][c]==1){
+      cout<<endl<<"Already enrolled"<<endl;
+      return ;
+    }
+    else {
+      enrolled[s][c]=1;
+      saveEnrollment();
+      cout<<endl<<"Enrolled Successfully!"<<endl;
+    }
+  
+}
+
 
 void adminMenu(){
   int ch;
@@ -346,6 +409,7 @@ void adminMenu(){
   cout<<endl<<"----- Admin Menu -----"<<endl;
   cout<<"1. Register Student "<<endl;
   cout<<"2. Add Course"<<endl;
+  cout<<"3. Course Enrollement"<<endl;
   cout<<"0. Back"<<endl;
   cout<<"Enter your choice: ";
   cin>>ch;
@@ -353,6 +417,8 @@ void adminMenu(){
   case 1: registerStudent();
   break;
   case 2: addCourse();
+  break;
+  case 3: enrollStudent();
   break;
   case 0: cout<<endl<<"Going back"<<endl;
   break;
@@ -413,6 +479,7 @@ int main(){
   loadStudents();
   loadCourses();
   loadMarks();
+  loadEnrollment();
 
   for(int i = 0; i<studentcount; i++){
     gpa[i] = calculateGPA(i);
