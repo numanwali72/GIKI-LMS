@@ -266,7 +266,7 @@ void enterMarks(){
     cout<<"Enter marks (0-100): ";
     cin>>m;
     if(m<0 || m>100){
-      cout<<"Marks must be 0-100";
+      cout<<"Marks must be 0-100"<<endl;
       return;
     }
    
@@ -308,7 +308,7 @@ void viewMarks(){
   cin>>r;
   int s = findStudent(r);
   if (s == -1){
-    cout<<"Student not found";
+    cout<<"Student not found"<<endl;
     return;
   }
   cout<<endl<<"Marks of "<<name[s]<<":"<<endl;
@@ -347,7 +347,7 @@ void viewGrade(){
   cin>>r;
   int s = findStudent(r);
   if (s == -1){
-    cout<<"Student not found";
+    cout<<"Student not found"<<endl;
     return;
   }
   cout<<endl<<"Grades of "<<name[s]<<":"<<endl;
@@ -364,7 +364,7 @@ void viewGPA(){
   cin>>r;
   int s = findStudent(r);
   if(s==-1){
-     cout<<"Student not found.";
+     cout<<"Student not found."<<endl;
      return;
   }
   cout<<"GPA of "<<name[s]<<": "<<fixed<<setprecision(2)<<gpa[s]<<endl;
@@ -413,6 +413,13 @@ void adminMenu(){
   cout<<"0. Back"<<endl;
   cout<<"Enter your choice: ";
   cin>>ch;
+
+  if(cin.fail()){
+  cin.clear();
+  cin.ignore(100,'\n');
+  ch = -1;
+}
+
   switch (ch){
   case 1: registerStudent();
   break;
@@ -436,6 +443,13 @@ void teacherMenu(){
   cout<<"0. Back"<<endl;
   cout<<"Enter your choice: ";
   cin>>ch;
+
+  if(cin.fail()){
+  cin.clear();
+  cin.ignore(100,'\n');
+  ch = -1;
+}
+
   switch(ch){
   case 1: enterMarks();
   break;
@@ -460,6 +474,12 @@ void studentMenu(){
   cout<<"0. Back"<<endl;
   cout<<"Enter your choice: ";
   cin>>ch;
+
+  if(cin.fail()){
+  cin.clear();
+  cin.ignore(100,'\n');
+  ch = -1;
+}
   switch(ch){
   case 1: viewMarks();
   break;
@@ -497,9 +517,9 @@ int main(){
   cout<<endl<<"Enter your Choice:";
   cin>>choice;
   
-  if(cin.fail()){
-    cin.clear();
-    cin.ignore(100,'\n');
+  if(cin.fail()){   // These groups line is control 
+    cin.clear();    //to unrelated value is give  
+    cin.ignore(100,'\n'); //like i give a instead of any integer.
     choice = -1;
   }
   switch (choice){
