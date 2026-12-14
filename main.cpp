@@ -230,9 +230,12 @@ float calculateGPA(int s){
 float totalPoints = 0;
 int totalCredits = 0;
 for (int c=0; c<coursecount; c++){
+  if (enrolled[s][c]==1){
   totalPoints = totalPoints+ getGradePoint(marks[s][c])*creditHours[c];
   totalCredits = totalCredits+creditHours[c];
 }
+}
+
 if(totalCredits == 0){
   return 0;
 }
